@@ -1,0 +1,43 @@
+@use "./mixins" as *;
+
+.container {
+  width: 100%;
+  margin-inline: auto;
+  padding-inline: 1rem;
+}
+
+@include min(576) {
+  .container {
+    max-width: 540px;
+  }
+}
+
+@include min(768) {
+  .container {
+    max-width: 720px;
+  }
+}
+
+@include min(992) {
+  .container {
+    max-width: 992px;
+  }
+}
+
+@include min(1200) {
+  .container {
+    max-width: 1280px;
+  }
+}
+
+@include min(1400) {
+  .container {
+    max-width: 1430px;
+  }
+}
+
+@include min(1600) {
+  .container {
+    max-width: 1560px;
+  }
+}

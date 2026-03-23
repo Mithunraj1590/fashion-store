@@ -1,0 +1,173 @@
+@use "sass:math";
+
+// Breakpoints (Bootstrap-style)
+// xs: <576 (no infix)
+// sm: ≥576, md: ≥768, lg: ≥992, xl: ≥1200, xxl: ≥1400
+$bp-xs: 575; // used only for down(xs) if needed
+$bp-sm: 576;
+$bp-md: 768;
+$bp-lg: 992;
+$bp-xl: 1200;
+$bp-xxl: 1400;
+
+// Media Queries (numeric)
+@mixin min($breakpoint, $property: width) {
+  @media screen and (min-#{$property}: #{$breakpoint}px) {
+    @content;
+  }
+}
+
+@mixin max($breakpoint, $property: width) {
+  @media screen and (max-#{$property}: #{$breakpoint}px) {
+    @content;
+  }
+}
+
+@mixin min-max($bp-min, $bp-max, $prop-min: width, $prop-max: $prop-min) {
+  @media screen and (min-#{$prop-min}: #{$bp-min}px) and (max-#{$prop-max}: #{$bp-max}px) {
+    @content;
+  }
+}
+
+// Media Queries (named breakpoints)
+@mixin up($name) {
+  @if $name == xs {
+    @include min($bp-xs) {
+      @content;
+    }
+  } @else if $name == sm {
+    @include min($bp-sm) {
+      @content;
+    }
+  } @else if $name == md {
+    @include min($bp-md) {
+      @content;
+    }
+  } @else if $name == lg {
+    @include min($bp-lg) {
+      @content;
+    }
+  } @else if $name == xl {
+    @include min($bp-xl) {
+      @content;
+    }
+  } @else if $name == xxl {
+    @include min($bp-xxl) {
+      @content;
+    }
+  } @else if $name == xxxl {
+    @include min($bp-xxxl) {
+      @content;
+    }
+  }
+}
+
+@mixin down($name) {
+  @if $name == xs {
+    @include max($bp-xs) {
+      @content;
+    }
+  } @else if $name == sm {
+    @include max($bp-sm) {
+      @content;
+    }
+  } @else if $name == md {
+    @include max($bp-md) {
+      @content;
+    }
+  } @else if $name == lg {
+    @include max($bp-lg) {
+      @content;
+    }
+  } @else if $name == xl {
+    @include max($bp-xl) {
+      @content;
+    }
+  } @else if $name == xxl {
+    @include max($bp-xxl) {
+      @content;
+    }
+  } @else if $name == xxxl {
+    @include max($bp-xxxl) {
+      @content;
+    }
+  }
+}
+
+@mixin touchDevices {
+  @media (hover: none) {
+    @content;
+  }
+}
+
+@mixin noTouchDevices {
+  @media (hover: hover) {
+    @content;
+  }
+}
+
+// Line Height
+@mixin lineHeight($font, $line) {
+  line-height: calc($line/$font);
+}
+
+// Line Clamp
+@mixin lineClamp($lines) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// Aspect Ratio
+@mixin aspectRatio($w, $h) {
+  position: relative;
+
+  img,
+  video,
+  iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+    object-fit: contain;
+    max-width: 100%;
+    max-height: 100%;
+  }
+
+  &::after {
+    content: "";
+    display: block;
+    height: 0;
+    width: 100%;
+    padding-bottom: calc(($h / $w) * 100%);
+  }
+}
+
+@function size($target, $context: $base-size) {
+  @return math.div($target, $context) * 1rem;
+}
+
+@mixin min-max($resMin, $resMax) {
+  @media (min-width: $resMin+px) and (max-width: $resMax+px) {
+    @content;
+  }
+}
+
+@mixin max($res) {
+  @media (max-width: $res+px) {
+    @content;
+  }
+}
+
+@mixin min($res) {
+  @media (min-width: $res+px) {
+    @content;
+  }
+}
+
+@mixin lineHeight($font, $line) {
+  line-height: calc($line/$font);
+}

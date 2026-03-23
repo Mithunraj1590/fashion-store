@@ -1,0 +1,134 @@
+@import "tailwindcss";
+/* @import "../styles/main.scss"; */
+
+:root {
+  --background: #040404;
+  --foreground: #f8f8f8;
+  --surface: #ffffff;
+  --surface-soft: #f1f1f1;
+  --text-main: #161616;
+  --text-muted: #6c6c6c;
+  --text-on-dark: #ffffff;
+  --accent: #ce9d61;
+  --border-soft: #e8e8e8;
+  --container: 1200px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-oxygen);
+  --font-secondary: var(--font-dancing-script);
+}
+
+body {
+  background: #040404;
+  color: var(--foreground);
+  font-family: var(--font-oxygen), Arial, Helvetica, sans-serif;
+}
+
+.font-secondary {
+  font-family: var(--font-dancing-script), cursive;
+}
+
+/* @layer base {
+  h1,
+  .h1 {
+    &:not(.ttl) {
+      @apply text-[40px] sm:text-[40px] lg:text-[60px] xxxl:text-h1;
+    }
+  }
+
+  h2,
+  .h2 {
+    &:not(.ttl) {
+      @apply text-[30px] sm:text-[30px] lg:text-[40px] xxxl:text-h2;
+    }
+  }
+
+  h3,
+  .h3 {
+    &:not(.ttl) {
+      @apply text-[32px] sm:text-[32px] lg:text-[30px] xxxl:text-h3;
+    }
+  }
+
+  h4,
+  .h4 {
+    &:not(.ttl) {
+      @apply text-[25px] md:text-[30px] lg:text-[35px] xxxl:text-h4;
+    }
+  }
+
+  h5,
+  .h5 {
+    &:not(.ttl) {
+      @apply text-[18px] lg:text-[24px];
+    }
+  }
+
+  h6,
+  .h6 {
+    &:not(.ttl) {
+      @apply text-[16px] lg:text-[16px] xxxl:text-sm;
+    }
+  }
+
+  p,
+  .p {
+    &:not(.para) {
+      @apply text-[16px] lg:text-p;
+    }
+  }
+}
+
+@layer utilities {
+  .container {
+    @apply sm:max-w-[540px] md:max-w-[720px] lg:max-w-[992px] xl:max-w-[1280px] xxxl:max-w-[1430px];
+  }
+
+  .site-container {
+    width: min(100% - 2rem, var(--container));
+    margin-inline: auto;
+  }
+
+  .font-main {
+    color: var(--text-main);
+  }
+
+  .font-muted {
+    color: var(--text-muted);
+  }
+
+  .font-on-dark {
+    color: var(--text-on-dark);
+  }
+
+  .title-tag {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 9999px;
+    background: var(--surface-soft);
+    color: var(--text-main);
+    padding: 0.4rem 0.9rem;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .btn-accent {
+    border-radius: 9999px;
+    background: var(--accent);
+    color: var(--text-on-dark);
+    padding: 0.75rem 1.4rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    transition: transform 180ms ease, filter 180ms ease;
+  }
+
+  .btn-accent:hover {
+    filter: brightness(0.92);
+    transform: translateY(-1px);
+  }
+} */
