@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useCart } from "../CartProvider";
 
 export function Header() {
+  const [isMounted, setIsMounted] = useState(false);
   const pathname = usePathname();
   const navItems = [
     { label: "Shop", href: "/shop" },
@@ -18,6 +19,13 @@ export function Header() {
   );
   const searchAreaRef = useRef<HTMLDivElement>(null);
   const { items, itemCount, subtotal } = useCart();
+  const safeItems = isMounted ? items : [];
+  const safeItemCount = isMounted ? itemCount : 0;
+  const safeSubtotal = isMounted ? subtotal : 0;
+
+  useEffect(() => {
+    setIsMounted(true);
+  }, []);
 
   useEffect(() => {
     const handlePointerDown = (event: MouseEvent) => {
@@ -36,34 +44,61 @@ export function Header() {
     };
   }, [openPanel]);
 
-  useEffect(() => {
-    const tl = gsap.timeline({
-      defaults: { ease: "power3.out" },
-      delay: 0.05,
-    });
+  useLayoutEffect(() => {
+    if (!isMounted || !searchAreaRef.current) return;
 
-    tl.fromTo(
-      ".header-nav-item",
-      { opacity: 0, y: -18 },
-      { opacity: 1, y: 0, duration: 0.5, stagger: 0.07 },
-    )
-      .fromTo(
-        ".header-logo",
-        { opacity: 0, y: -16, scale: 0.98 },
-        { opacity: 1, y: 0, scale: 1, duration: 0.5 },
-        "-=0.34",
-      )
-      .fromTo(
-        ".header-icon-btn",
-        { opacity: 0, y: -14 },
-        { opacity: 1, y: 0, duration: 0.45, stagger: 0.06 },
-        "-=0.32",
-      );
+    let rafId = 0;
+    const ctx = gsap.context(() => {
+      // Wait one paint so hydration + mount-driven rerender settle first.
+      rafId = requestAnimationFrame(() => {
+        const tl = gsap.timeline({
+          defaults: { ease: "power3.out" },
+          delay: 0.03,
+        });
+
+        tl.fromTo(
+          ".header-nav-item",
+          { opacity: 0, y: -18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.5,
+            stagger: 0.07,
+            immediateRender: false,
+          },
+        )
+          .fromTo(
+            ".header-logo",
+            { opacity: 0, y: -16, scale: 0.98 },
+            {
+              opacity: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.5,
+              immediateRender: false,
+            },
+            "-=0.34",
+          )
+          .fromTo(
+            ".header-icon-btn",
+            { opacity: 0, y: -14 },
+            {
+              opacity: 1,
+              y: 0,
+              duration: 0.45,
+              stagger: 0.06,
+              immediateRender: false,
+            },
+            "-=0.32",
+          );
+      });
+    }, searchAreaRef);
 
     return () => {
-      tl.kill();
+      cancelAnimationFrame(rafId);
+      ctx.revert();
     };
-  }, []);
+  }, [isMounted]);
 
   return (
     <header
@@ -164,9 +199,9 @@ export function Header() {
                 <path d="M6 7h12l-1 11H7L6 7Z" />
                 <path d="M9 7a3 3 0 0 1 6 0" />
               </svg>
-              {itemCount > 0 && (
+              {safeItemCount > 0 && (
                 <span className="absolute -right-2 -top-2 inline-flex h-5 min-w-5 items-center justify-center rounded-full bg-white px-1 text-[10px] font-semibold text-black">
-                  {itemCount}
+                  {safeItemCount}
                 </span>
               )}
             </button>
@@ -238,13 +273,13 @@ export function Header() {
         <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-white/40">
           Cart
         </p>
-        {items.length === 0 ? (
+        {safeItems.length === 0 ? (
           <p className="mb-3 text-xs text-white/60">
             Your bag is currently empty.
           </p>
         ) : (
           <div className="mb-3 space-y-2">
-            {items.slice(0, 3).map(({ product, quantity }) => (
+            {safeItems.slice(0, 3).map(({ product, quantity }) => (
               <div
                 key={product.id}
                 className="flex items-center justify-between border-b border-white/10 pb-2 text-xs text-white/75"
@@ -255,7 +290,7 @@ export function Header() {
             ))}
             <div className="flex items-center justify-between pt-1 text-xs text-white/85">
               <span>Subtotal</span>
-              <span>${subtotal.toFixed(2)}</span>
+              <span>${safeSubtotal.toFixed(2)}</span>
             </div>
           </div>
         )}
