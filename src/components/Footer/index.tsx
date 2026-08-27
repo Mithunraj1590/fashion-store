@@ -31,6 +31,7 @@ export function Footer() {
               <input
                 id="footer-email"
                 type="email"
+                aria-label="Email address for exclusive deals"
                 className="w-full border-b border-white/30 bg-transparent pb-2 text-sm text-white outline-none placeholder:text-white/35"
                 placeholder=""
               />
@@ -42,13 +43,13 @@ export function Footer() {
             <div className="md:col-span-3 md:pt-12">
               <div className="flex flex-col items-start gap-5 md:items-end">
                 <Link
-                  href="#"
+                  href="/shipping"
                   className="text-[11px] uppercase tracking-[0.12em] text-white/75 underline underline-offset-4 transition hover:text-white"
                 >
                   Shipping & Returns
                 </Link>
                 <Link
-                  href="#"
+                  href="/privacy"
                   className="text-[11px] uppercase tracking-[0.12em] text-white/75 underline underline-offset-4 transition hover:text-white"
                 >
                   Privacy Policy

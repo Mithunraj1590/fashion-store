@@ -45,7 +45,11 @@ export function AboutHeroWidget() {
           </p>
         </div>
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
-          <div data-reveal className="h-[420px] border border-white/10 bg-linear-to-br from-neutral-900 via-neutral-800 to-neutral-950 md:h-[520px]" />
+          <div
+            data-reveal
+            className="h-[420px] overflow-hidden border border-white/10 bg-cover bg-center grayscale md:h-[520px]"
+            style={{ backgroundImage: "url('/images/about-hero.jpg')" }}
+          />
           <div className="flex flex-col justify-center">
             <p data-reveal className="text-[12px] tracking-[0.24em] text-white/60 uppercase">
               Brand Story
@@ -58,7 +62,7 @@ export function AboutHeroWidget() {
               restraint, and timeless silhouettes.
             </p>
             <Link
-              href="#"
+              href="#manifesto"
               data-reveal
               className="mt-6 inline-block text-[12px] tracking-[0.2em] text-white/80 underline underline-offset-4 transition hover:text-white"
             >
@@ -194,7 +198,7 @@ export function AboutManifestoWidget() {
   const sectionRef = useRef<HTMLElement | null>(null);
   useSectionReveal(sectionRef);
   return (
-    <section ref={sectionRef} className="px-3 pb-24 md:px-8 md:pb-28">
+    <section id="manifesto" ref={sectionRef} className="px-3 pb-24 md:px-8 md:pb-28">
       <div data-reveal className="container border border-white/10 bg-black/30 px-6 py-10 text-center md:px-10 md:py-14">
         <p className="text-[12px] tracking-[0.24em] text-white/60 uppercase">
           Manifesto
@@ -207,10 +211,10 @@ export function AboutManifestoWidget() {
           should carry meaning through cut, fabric, and story.
         </p>
         <Link
-          href="#"
+          href="/shop"
           className="mt-7 inline-block text-[12px] tracking-[0.2em] text-white/80 underline underline-offset-4 transition hover:text-white"
         >
-          Contact Studio
+          Explore Collection
         </Link>
       </div>
     </section>

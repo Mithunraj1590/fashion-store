@@ -76,16 +76,18 @@ export function AboutUsWidget() {
               {/* Learn more card */}
               <div className="mt-10 w-full max-w-[440px]">
                 <div className="overflow-hidden border border-white/10 bg-white/5">
-                  <div className="parallax-media relative h-[200px] bg-linear-to-br from-neutral-900 via-neutral-800 to-neutral-950">
-                    {/* pretend “photo” area */}
+                  <div
+                    className="parallax-media relative h-[200px] bg-cover bg-center grayscale"
+                    style={{ backgroundImage: "url('/images/about-atelier.jpg')" }}
+                  >
+                    <div className="absolute inset-0 bg-black/40" />
                     <div className="absolute inset-0 bg-[linear-gradient(to_bottom,rgba(0,0,0,0)_10%,rgba(0,0,0,0.7)_90%)]" />
-                    <div className="absolute inset-0 opacity-25 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.25),transparent_55%)]" />
                   </div>
                 </div>
 
                 <div className="mt-4 text-center">
                   <Link
-                    href="#"
+                    href="/about"
                     className="inline-block text-[11px] tracking-[0.24em] text-white/70 uppercase underline underline-offset-4 transition hover:text-white"
                   >
                     Learn More
@@ -99,11 +101,13 @@ export function AboutUsWidget() {
           <div className="about-right relative">
             <div className="relative h-[520px] overflow-hidden lg:h-[620px]">
               {/* Big “photo” area */}
-              <div className="parallax-media absolute inset-0 bg-linear-to-br from-neutral-900 via-neutral-800 to-neutral-950">
-                <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(0,0,0,0.75),rgba(0,0,0,0)_55%)]" />
-                {/* subtle grain/grid */}
-                <div className="absolute inset-0 opacity-20 bg-[linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-size-[24px_24px]" />
-              </div>
+              <div
+                className="parallax-media absolute inset-0 bg-cover bg-center grayscale opacity-80"
+                style={{ backgroundImage: "url('/images/about-designer.jpg')" }}
+              />
+              <div className="absolute inset-0 bg-linear-to-t from-black via-black/50 to-transparent lg:bg-[linear-gradient(to_right,rgba(0,0,0,0.85),rgba(0,0,0,0.15)_60%)]" />
+              {/* subtle grain/grid */}
+              <div className="absolute inset-0 opacity-20 bg-[linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-size-[24px_24px]" />
 
               {/* Overlay text inside the image */}
               <div className="absolute left-10 top-16 w-[240px] text-left">

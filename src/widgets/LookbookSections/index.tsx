@@ -62,19 +62,55 @@ export function LookbookHeroWidget() {
   );
 }
 
+const galleryItems = [
+  {
+    image: "/images/lookbook-1.jpg",
+    title: "Frame 01 — Modern Silhouette",
+    tag: "Drop XVI",
+  },
+  {
+    image: "/images/lookbook-2.jpg",
+    title: "Frame 02 — Tailored Evening",
+    tag: "Editorial",
+  },
+  {
+    image: "/images/lookbook-3.jpg",
+    title: "Frame 03 — Street Architecture",
+    tag: "Capsule",
+  },
+];
+
 export function LookbookGalleryWidget() {
   const sectionRef = useRef<HTMLElement | null>(null);
   useSectionReveal(sectionRef);
   return (
     <section ref={sectionRef} className="px-3 pb-20 md:px-8 md:pb-28">
       <div className="container grid grid-cols-1 gap-6 md:grid-cols-3">
-        <div data-reveal className="h-[520px] border border-white/10 bg-linear-to-br from-neutral-900 via-neutral-800 to-neutral-950" />
-        <div data-reveal className="h-[520px] border border-white/10 bg-linear-to-br from-neutral-900 via-neutral-800 to-neutral-950" />
-        <div data-reveal className="h-[520px] border border-white/10 bg-linear-to-br from-neutral-900 via-neutral-800 to-neutral-950" />
+        {galleryItems.map((item, i) => (
+          <div
+            key={i}
+            data-reveal
+            className="group relative h-[520px] overflow-hidden border border-white/10 bg-[#0a0a0a]"
+          >
+            <div
+              className="absolute inset-0 bg-cover bg-center grayscale transition-all duration-700 group-hover:scale-105 group-hover:grayscale-0"
+              style={{ backgroundImage: `url('${item.image}')` }}
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/25 to-transparent opacity-80 transition-opacity duration-300 group-hover:opacity-60" />
+            <div className="absolute bottom-6 left-6 right-6">
+              <p className="text-[10px] tracking-[0.2em] text-white/60 uppercase">
+                {item.tag}
+              </p>
+              <h3 className="mt-1 text-sm font-medium tracking-[0.08em] text-white uppercase">
+                {item.title}
+              </h3>
+            </div>
+          </div>
+        ))}
       </div>
       <div data-reveal className="container mt-8 text-center">
         <Link
-          href="#"
+          href="#storylines"
           className="inline-block text-[12px] tracking-[0.2em] text-white/80 underline underline-offset-4 transition hover:text-white"
         >
           View Full Story
@@ -84,18 +120,35 @@ export function LookbookGalleryWidget() {
   );
 }
 
+const storylines = [
+  {
+    title: "Frame 01 — Studio contrasts",
+    image: "/images/lookbook-frame-1.jpg",
+    desc: "Precision light and bold silhouettes.",
+  },
+  {
+    title: "Frame 02 — Metallic evening",
+    image: "/images/lookbook-frame-2.jpg",
+    desc: "Reflective textures capturing ambient glow.",
+  },
+  {
+    title: "Frame 03 — Structured silhouettes",
+    image: "/images/lookbook-frame-3.jpg",
+    desc: "Tailored lines with relaxed movement.",
+  },
+  {
+    title: "Frame 04 — Monochrome archive",
+    image: "/images/lookbook-frame-4.jpg",
+    desc: "Timeless black and white architectural aesthetic.",
+  },
+];
+
 export function LookbookStorylineWidget() {
   const sectionRef = useRef<HTMLElement | null>(null);
   useSectionReveal(sectionRef);
-  const lines = [
-    "Frame 01 — Studio contrasts",
-    "Frame 02 — Metallic evening",
-    "Frame 03 — Structured silhouettes",
-    "Frame 04 — Monochrome archive",
-  ];
 
   return (
-    <section ref={sectionRef} className="px-3 py-14 md:px-8 md:py-20">
+    <section id="storylines" ref={sectionRef} className="px-3 py-14 md:px-8 md:py-20">
       <div className="container">
         <div data-reveal className="mb-8 flex items-center justify-between border-b border-white/15 pb-4">
           <p className="text-sm tracking-[0.22em] text-white/60 uppercase">
@@ -105,14 +158,25 @@ export function LookbookStorylineWidget() {
             Storyline
           </p>
         </div>
-        <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
-          {lines.map((line) => (
+        <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
+          {storylines.map((item) => (
             <div
               data-reveal
-              key={line}
-              className="border border-white/10 bg-black/20 px-5 py-4 text-sm tracking-[0.08em] text-white/80 uppercase"
+              key={item.title}
+              className="group flex flex-col md:flex-row items-center gap-4 border border-white/10 bg-black/30 p-4 transition duration-300 hover:border-white/25"
             >
-              {line}
+              <div
+                className="h-32 w-full md:w-36 shrink-0 overflow-hidden bg-cover bg-center grayscale transition duration-500 group-hover:grayscale-0 group-hover:scale-105"
+                style={{ backgroundImage: `url('${item.image}')` }}
+              />
+              <div>
+                <p className="text-sm tracking-[0.08em] text-white/90 uppercase font-medium">
+                  {item.title}
+                </p>
+                <p className="mt-2 text-xs leading-relaxed text-white/55">
+                  {item.desc}
+                </p>
+              </div>
             </div>
           ))}
         </div>
@@ -178,7 +242,7 @@ export function LookbookCtaWidget() {
           shape every frame.
         </p>
         <Link
-          href="#"
+          href="/shop"
           className="mt-7 inline-block text-[12px] tracking-[0.2em] text-white/80 underline underline-offset-4 transition hover:text-white"
         >
           Open Archive

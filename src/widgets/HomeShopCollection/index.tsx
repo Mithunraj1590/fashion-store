@@ -9,36 +9,43 @@ const collageItems = [
     className:
       "left-[3%] top-6 h-[190px] w-[170px] md:left-[6%] md:top-8 md:h-[300px] md:w-[255px]",
     tone: "from-neutral-700 via-neutral-500 to-neutral-900",
+    image: "/images/shop-collage-1.jpg",
   },
   {
     className:
       "right-[18%] top-6 h-[165px] w-[145px] md:right-[24%] md:top-8 md:h-[230px] md:w-[200px]",
     tone: "from-rose-900 via-orange-700 to-red-950",
+    image: "/images/shop-collage-2.jpg",
   },
   {
     className:
       "right-[2%] top-16 h-[210px] w-[170px] md:right-[3.5%] md:top-20 md:h-[250px] md:w-[220px]",
     tone: "from-slate-800 via-zinc-700 to-neutral-950",
+    image: "/images/shop-collage-3.jpg",
   },
   {
     className:
       "left-[3%] bottom-4 h-[120px] w-[120px] md:left-[6%] md:bottom-6 md:h-[160px] md:w-[150px]",
     tone: "from-slate-900 via-zinc-700 to-neutral-950",
+    image: "/images/shop-collage-4.jpg",
   },
   {
     className:
       "left-[20%] bottom-4 h-[155px] w-[145px] md:left-[21%] md:bottom-6 md:h-[200px] md:w-[190px]",
     tone: "from-zinc-800 via-neutral-600 to-zinc-950",
+    image: "/images/shop-collage-5.jpg",
   },
   {
     className:
       "right-[21%] bottom-4 h-[155px] w-[145px] md:right-[26%] md:bottom-10 md:h-[220px] md:w-[175px]",
     tone: "from-stone-700 via-zinc-500 to-neutral-900",
+    image: "/images/shop-collage-6.jpg",
   },
   {
     className:
       "right-[2%] bottom-4 h-[160px] w-[155px] md:right-[4%] md:bottom-6 md:h-[175px] md:w-[220px]",
     tone: "from-red-950 via-rose-800 to-orange-900",
+    image: "/images/shop-collage-7.jpg",
   },
 ];
 
@@ -170,10 +177,15 @@ export function HomeShopCollection() {
         {collageItems.map((item, index) => (
           <div
             key={`${item.className}-${index}`}
-            className={`hsc-collage-block absolute overflow-hidden border border-white/5 bg-linear-to-br ${item.tone} ${item.className} opacity-0`}
+            className={`hsc-collage-block absolute overflow-hidden border border-white/10 ${item.className} opacity-0`}
           >
-            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.25),transparent_55%)]" />
-            <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.08)_1px,transparent_1px)] bg-size-[14px_14px] opacity-25" />
+            <div
+              className="absolute inset-0 bg-cover bg-center grayscale opacity-60 transition-transform duration-700 hover:scale-105"
+              style={{ backgroundImage: `url('${item.image}')` }}
+            />
+            <div className="absolute inset-0 bg-black/35" />
+            <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.18),transparent_55%)]" />
+            <div className="absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,0.06)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,0.06)_1px,transparent_1px)] bg-size-[14px_14px] opacity-25" />
           </div>
         ))}
 
@@ -187,7 +199,7 @@ export function HomeShopCollection() {
             Martin Schleifen
           </h2>
           <Link
-            href="#"
+            href="/shop"
             className="hsc-cta mt-6 opacity-0 text-[11px] tracking-[0.2em] text-white/80 uppercase underline underline-offset-4 transition hover:text-white md:text-sm"
           >
             Shop Collection

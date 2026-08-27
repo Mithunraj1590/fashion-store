@@ -225,6 +225,7 @@ export function Header() {
           <div className="flex w-full items-center gap-4 px-6 py-6 lg:px-10">
             <input
               type="text"
+              aria-label="Search products"
               placeholder="Search products..."
               className="h-12 w-full rounded-0 border border-white/20 bg-transparent px-4 text-sm text-white outline-none placeholder:text-white/50 focus:border-white/50"
             />

@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-const mainImageUrl = "";
+const mainImageUrl = "/images/aurora-hero.jpg";
 
 export function AuroraJourneyWidget() {
   const sectionRef = useRef<HTMLElement | null>(null);
@@ -93,7 +93,7 @@ export function AuroraJourneyWidget() {
             </p>
           </div>
           <div
-            className="aurora-image no-global-parallax absolute inset-0 overflow-hidden bg-linear-to-br from-red-900 via-red-700 to-neutral-950"
+            className="aurora-image no-global-parallax absolute inset-0 overflow-hidden bg-cover bg-center bg-linear-to-br from-red-900 via-red-700 to-neutral-950"
             style={
               mainImageUrl
                 ? { backgroundImage: `url("${encodeURI(mainImageUrl)}")` }

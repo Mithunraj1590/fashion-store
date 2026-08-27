@@ -215,7 +215,7 @@ export function HomeAricle() {
               </p>
 
               <Link
-                href="#"
+                href="/lookbook"
                 className="mt-5 inline-block text-[12px] tracking-[0.22em] text-white/80 underline underline-offset-4 transition hover:text-white"
               >
                 {slide.ctaLabel}

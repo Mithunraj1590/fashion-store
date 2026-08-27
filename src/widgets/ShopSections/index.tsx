@@ -57,7 +57,8 @@ export function ShopHeroWidget() {
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-2 lg:gap-10">
           <div
             data-reveal
-            className="relative h-[420px] overflow-hidden border border-white/10 bg-linear-to-br from-neutral-900 via-neutral-800 to-neutral-950 md:h-[520px]"
+            className="relative h-[420px] overflow-hidden border border-white/10 bg-cover bg-center grayscale md:h-[520px]"
+            style={{ backgroundImage: "url('/images/shop-collage-1.jpg')" }}
           />
           <div className="flex flex-col justify-center">
             <p data-reveal className="text-[12px] tracking-[0.24em] text-white/60 uppercase">
@@ -77,7 +78,7 @@ export function ShopHeroWidget() {
               this season&apos;s edit.
             </p>
             <Link
-              href="#"
+              href="#collection"
               data-reveal
               className="mt-6 inline-block text-[12px] tracking-[0.2em] text-white/80 underline underline-offset-4 transition hover:text-white"
             >
@@ -94,7 +95,7 @@ export function ShopGridWidget() {
   const sectionRef = useRef<HTMLElement | null>(null);
   useSectionReveal(sectionRef);
   return (
-    <section ref={sectionRef} className="px-3 pb-20 md:px-8 md:pb-28">
+    <section id="collection" ref={sectionRef} className="px-3 pb-20 md:px-8 md:pb-28">
       <div className="container grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
         {products.map((product) => (
           <article key={product.id} data-reveal className="group">

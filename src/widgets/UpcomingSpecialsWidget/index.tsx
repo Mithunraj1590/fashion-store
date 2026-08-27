@@ -92,37 +92,37 @@ export function UpcomingSpecialsWidget() {
   const slots: Slot[] = [
     {
       // Top-left portrait
-      imageUrl: "",
+      imageUrl: "/images/upcoming-1.jpg",
       className:
         "left-[14px] top-[84px] z-10 h-[150px] w-[190px] md:left-[24px] md:top-[48px] md:h-[240px] md:w-[300px]",
     },
     {
       // Left-middle image
-      imageUrl: "",
+      imageUrl: "/images/upcoming-2.jpg",
       className:
         "left-[40px] top-[270px] z-20 h-[145px] w-[220px] md:left-[88px] md:top-[320px] md:h-[180px] md:w-[280px]",
     },
     {
       // Bottom-left wide image
-      imageUrl: "",
+      imageUrl: "/images/upcoming-3.jpg",
       className:
         "left-[0px] bottom-[0px] z-5 h-[120px] w-[290px] md:left-[24px] md:h-[120px] md:w-[500px]",
     },
     {
       // Right top image
-      imageUrl: "",
+      imageUrl: "/images/upcoming-4.jpg",
       className:
         "right-[22px] top-[150px] z-10 h-[105px] w-[180px] md:right-[70px] md:top-[65px] md:h-[150px] md:w-[260px]",
     },
     {
       // Right big image
-      imageUrl: "",
+      imageUrl: "/images/upcoming-5.jpg",
       className:
         "right-[0px] top-[370px] z-30 h-[210px] w-[260px] md:right-[18px] md:top-[400px] md:h-[230px] md:w-[360px]",
     },
     {
       // Extra right detail
-      imageUrl: "",
+      imageUrl: "/images/upcoming-6.jpg",
       className:
         "right-[0px] top-[600px] z-20 h-[70px] w-[130px] md:right-[0px] md:top-[260px] md:h-[110px] md:w-[190px]",
     },
@@ -196,7 +196,7 @@ export function UpcomingSpecialsWidget() {
             </p>
 
             <Link
-              href="#"
+              href="/lookbook"
               className="upcoming-cta mt-6 inline-block text-[11px] tracking-[0.22em] text-white/70 underline underline-offset-4 transition hover:text-white"
             >
               LEARN MORE

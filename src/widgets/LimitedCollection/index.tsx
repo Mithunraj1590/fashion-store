@@ -8,17 +8,19 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const cards = [
   {
-    title: "Piece Title",
-    price: "$875",
+    id: "p1",
+    title: "Structured Blazer",
+    price: "$295",
     description:
-      "A placeholder text is a block of nonsensical or meaningless text that is temporarily used to fill a space where actual content will eventually appear.",
+      "A sharply tailored blazer with clean lines and a modern silhouette for day-to-night wear.",
     image: "/images/bg1.png",
   },
   {
-    title: "Piece Title",
-    price: "$875",
+    id: "p2",
+    title: "Draped Shirt",
+    price: "$180",
     description:
-      "A placeholder text is a block of nonsensical or meaningless text that is temporarily used to fill a space where actual content will eventually appear.",
+      "Lightweight draped shirt crafted for elegant movement and refined layering.",
     image: "/images/bg2.png",
   },
 ];
@@ -95,69 +97,88 @@ export function LimitedCollection() {
           </p>
 
           <article className="limited-card mb-8 md:absolute top-[150px] md:left-[42%] md:mb-0 md:w-[26vw] md:min-w-[340px] md:max-w-[360px]">
-            <div className="relative h-[420px] w-full overflow-hidden">
+            <Link
+              href={`/product/${cards[0].id}`}
+              className="group block relative h-[420px] w-full overflow-hidden"
+            >
               <Image
                 src={cards[0].image}
                 alt={cards[0].title}
                 fill
-                className="parallax-media object-cover grayscale"
+                sizes="(max-width: 768px) 100vw, 400px"
+                className="parallax-media object-cover grayscale transition-transform duration-700 group-hover:scale-105 group-hover:grayscale-0"
               />
-            </div>
+              <div className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-transparent" />
+            </Link>
             <p className="mt-4 text-sm leading-relaxed text-white/65">
               {cards[0].description}
             </p>
             <div className="mt-4 flex items-end justify-between border-b border-white/30 pb-3">
               <div>
-                <p className="text-[18px] font-light uppercase tracking-[0.05em]">
+                <Link
+                  href={`/product/${cards[0].id}`}
+                  className="text-[18px] font-light uppercase tracking-[0.05em] transition hover:text-white/75 hover:underline"
+                >
                   {cards[0].title}
-                </p>
+                </Link>
                 <p className="mt-1 text-[18px]">{cards[0].price}</p>
               </div>
               <Link
-                href="#"
+                href={`/product/${cards[0].id}`}
                 className="group inline-flex items-center gap-2 text-[18px] uppercase hover:text-white/80"
               >
-                <span>Add to Cart</span>
+                <span>View Piece</span>
                 <span className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1">
-                  ↙
+                  ↗
                 </span>
               </Link>
             </div>
           </article>
 
           <article className="limited-card md:absolute md:right-0 md:top-0 md:w-[25vw] md:min-w-[360px] md:max-w-[450px]">
-            <div className="relative h-[360px] w-full overflow-hidden">
+            <Link
+              href={`/product/${cards[1].id}`}
+              className="group block relative h-[360px] w-full overflow-hidden"
+            >
               <Image
                 src={cards[1].image}
                 alt={cards[1].title}
                 fill
-                className="parallax-media object-cover grayscale"
+                sizes="(max-width: 768px) 100vw, 450px"
+                className="parallax-media object-cover grayscale transition-transform duration-700 group-hover:scale-105 group-hover:grayscale-0"
               />
-            </div>
+              <div className="absolute inset-0 bg-black/10 transition-colors group-hover:bg-transparent" />
+            </Link>
             <p className="mt-4 text-sm leading-relaxed text-white/65">
               {cards[1].description}
             </p>
             <div className="mt-4 flex items-end justify-between border-b border-white/30 pb-3">
               <div>
-                <p className="text-[18px] font-light uppercase tracking-[0.05em]">
+                <Link
+                  href={`/product/${cards[1].id}`}
+                  className="text-[18px] font-light uppercase tracking-[0.05em] transition hover:text-white/75 hover:underline"
+                >
                   {cards[1].title}
-                </p>
+                </Link>
                 <p className="mt-1 text-[18px]">{cards[1].price}</p>
               </div>
               <Link
-                href="#"
+                href={`/product/${cards[1].id}`}
                 className="group inline-flex items-center gap-2 text-[18px] uppercase hover:text-white/80"
               >
-                <span>Add to Cart</span>
+                <span>View Piece</span>
                 <span className="inline-block transition-transform duration-300 ease-out group-hover:translate-x-1 group-hover:-translate-y-1">
-                  ↙
+                  ↗
                 </span>
               </Link>
             </div>
           </article>
         </div>
 
-        <p className="limited-watermark pointer-events-none absolute bottom-3 left-3 pb-[100px] text-[22vw] leading-[0.95] text-white/8 md:text-[16vw]">
+        <p
+          aria-hidden="true"
+          className="limited-watermark pointer-events-none absolute bottom-3 left-3 pb-[100px] text-[22vw] leading-[0.95] text-white/8 md:text-[16vw]"
+        >
           Trumung
         </p>
       </div>
